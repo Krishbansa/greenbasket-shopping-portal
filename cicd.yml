@@ -1,0 +1,33 @@
+name: GreenBasket CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Validate Files
+        run: |
+          test -f index.html
+          test -f products.html
+          test -f cart.html
+          test -f style.css
+          test -f script.js
+
+      - name: Validate JS
+        run: node --check script.js
+
