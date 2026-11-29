@@ -1,1 +1,1 @@
-console.log("GreenBasket Portal Loaded");
+console.log("GreenBasket Portal Loaded Successfully");
