@@ -16,32 +16,56 @@
     </nav>
 </header>
 
-<div class="container">
+<div class="products-container">
 
-    <div class="products">
+    <div class="product-card">
+        <h2> Apple</h2>
+        <h3>₹120</h3>
 
-        <div class="card">
-            <h3> Apple</h3>
-            <p class="price">₹120</p>
-        </div>
+        <input
+            type="number"
+            id="qty-1"
+            min="1"
+            value="1">
 
-        <div class="card">
-            <h3> Banana</h3>
-            <p class="price">₹60</p>
-        </div>
+        <button onclick="addToCart(1)">
+            Add To Cart
+        </button>
+    </div>
 
-        <div class="card">
-            <h3> Tomato</h3>
-            <p class="price">₹40</p>
-        </div>
+    <div class="product-card">
+        <h2> Banana</h2>
+        <h3>₹60</h3>
 
+        <input
+            type="number"
+            id="qty-2"
+            min="1"
+            value="1">
+
+        <button onclick="addToCart(2)">
+            Add To Cart
+        </button>
+    </div>
+
+    <div class="product-card">
+        <h2> Tomato</h2>
+        <h3>₹40</h3>
+
+        <input
+            type="number"
+            id="qty-3"
+            min="1"
+            value="1">
+
+        <button onclick="addToCart(3)">
+            Add To Cart
+        </button>
     </div>
 
 </div>
 
-<footer>
-    <p>© 2026 GreenBasket Shopping Portal</p>
-</footer>
+<script src="script.js"></script>
 
 </body>
 </html>

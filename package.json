@@ -1,6 +1,7 @@
 {
-  "name": "greenbasket",
+  "name": "greenbasket-shopping-portal",
   "version": "1.0.0",
+  "main": "business-logic.js",
   "scripts": {
     "test": "node tests/shopping.test.js"
   }

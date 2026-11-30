@@ -18,12 +18,12 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 18
 
-      - name: Verify Website Files
+      - name: Validate Files
         run: |
           test -f index.html
           test -f products.html
@@ -33,24 +33,22 @@ jobs:
           test -f business-logic.js
           test -f package.json
 
-      - name: Check JavaScript Syntax
+      - name: Check JavaScript
         run: |
           node --check script.js
           node --check business-logic.js
 
-      - name: Install Dependencies
-        run: npm install
-
       - name: Run Tests
         run: npm test
 
-      - name: Upload GitHub Pages Artifact
+      - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
   deploy:
     needs: build
+
     runs-on: ubuntu-latest
 
     environment:
@@ -62,6 +60,6 @@ jobs:
       id-token: write
 
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

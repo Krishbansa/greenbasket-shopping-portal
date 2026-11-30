@@ -1,9 +1,17 @@
 function calculateAmount(price, quantity) {
+    if (quantity <= 0 || !Number.isInteger(quantity)) {
+        throw new Error("Invalid quantity");
+    }
+
     return price * quantity;
 }
 
-function calculateCartTotal(items) {
-    return items.reduce((sum, item) => sum + item, 0);
+function calculateCartTotal(amounts) {
+    if (!amounts || amounts.length === 0) {
+        return 0;
+    }
+
+    return amounts.reduce((sum, amount) => sum + amount, 0);
 }
 
 module.exports = {

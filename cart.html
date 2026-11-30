@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Shopping Cart</title>
+    <title>Cart</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,23 +16,29 @@
     </nav>
 </header>
 
-<div class="container">
+<div class="cart-container">
 
-    <div class="card" style="margin:auto;">
-        <h2>Your Cart</h2>
-        <br>
-        <p>Your cart is empty.</p>
-        <br>
-        <a href="products.html" class="btn">
-            Continue Shopping
-        </a>
-    </div>
+    <table>
+
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+
+        <tbody id="cartBody">
+        </tbody>
+
+    </table>
+
+    <h2>Total: <span id="total">₹0</span></h2>
 
 </div>
 
-<footer>
-    <p>© 2026 GreenBasket Shopping Portal</p>
-</footer>
+<script src="script.js"></script>
 
 </body>
 </html>

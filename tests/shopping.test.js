@@ -1,38 +1,28 @@
-const assert = require('assert');
+const test = require('node:test');
+const assert = require('node:assert/strict');
 
 const {
     calculateAmount,
     calculateCartTotal
 } = require('../business-logic');
 
-try {
-
+test('TC-01', () => {
     assert.equal(
-        calculateAmount(120,2),
+        calculateAmount(120, 2),
         240
     );
+});
 
-    console.log("TC01 PASSED");
-
+test('TC-02', () => {
     assert.equal(
-        calculateCartTotal([240,60,120]),
+        calculateCartTotal([240, 60, 120]),
         420
     );
+});
 
-    console.log("TC02 PASSED");
-
+test('TC-03', () => {
     assert.equal(
         calculateCartTotal([]),
         0
     );
-
-    console.log("TC03 PASSED");
-
-}
-catch(err){
-
-    console.error(err);
-
-    process.exit(1);
-
-}
+});
