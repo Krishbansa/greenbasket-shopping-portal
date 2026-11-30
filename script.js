@@ -5,39 +5,82 @@ const products = [
 ];
 
 function addToCart(id) {
-    const quantityInput = document.getElementById(`qty-${id}`);
-    const quantity = parseInt(quantityInput.value);
 
-    if (isNaN(quantity) || quantity <= 0) {
-        alert("Enter valid quantity");
+    const qty = parseInt(
+        document.getElementById(`qty-${id}`).value
+    );
+
+    if (isNaN(qty) || qty < 1) {
+        alert("Enter a valid quantity");
         return;
     }
 
-    const product = products.find(p => p.id === id);
+    const product =
+        products.find(p => p.id === id);
 
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cart =
+        JSON.parse(localStorage.getItem("cart"))
+        || [];
 
-    cart.push({
-        name: product.name,
-        price: product.price,
-        quantity: quantity,
-        amount: product.price * quantity
-    });
+    const existingItem =
+        cart.find(item => item.name === product.name);
 
-    localStorage.setItem("cart", JSON.stringify(cart));
+    if (existingItem) {
+
+        existingItem.quantity += qty;
+
+        existingItem.amount =
+            existingItem.price *
+            existingItem.quantity;
+
+    } else {
+
+        cart.push({
+            name: product.name,
+            price: product.price,
+            quantity: qty,
+            amount: product.price * qty
+        });
+    }
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
 
     alert(product.name + " added to cart");
 }
 
 function loadCart() {
 
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartBody =
+        document.getElementById("cartBody");
 
-    const cartBody = document.getElementById("cartBody");
+    if (!cartBody) {
+        return;
+    }
 
-    if (!cartBody) return;
+    let cart =
+        JSON.parse(localStorage.getItem("cart"))
+        || [];
 
     cartBody.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        cartBody.innerHTML = `
+            <tr>
+                <td colspan="4">
+                    Cart is Empty
+                </td>
+            </tr>
+        `;
+
+        document.getElementById("total")
+            .innerText = "Rs. 0";
+
+        return;
+    }
 
     let total = 0;
 
@@ -46,17 +89,26 @@ function loadCart() {
         total += item.amount;
 
         cartBody.innerHTML += `
-        <tr>
-            <td>${item.name}</td>
-            <td>₹${item.price}</td>
-            <td>${item.quantity}</td>
-            <td>₹${item.amount}</td>
-        </tr>
+            <tr>
+                <td>${item.name}</td>
+                <td>Rs. ${item.price}</td>
+                <td>${item.quantity}</td>
+                <td>Rs. ${item.amount}</td>
+            </tr>
         `;
     });
 
-    document.getElementById("total").innerText =
-        "₹" + total;
+    document.getElementById("total")
+        .innerText = "Rs. " + total;
+}
+
+function clearCart() {
+
+    localStorage.removeItem("cart");
+
+    loadCart();
+
+    alert("Cart cleared successfully");
 }
 
 window.onload = loadCart;
