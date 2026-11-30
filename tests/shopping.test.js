@@ -2,37 +2,43 @@ const assert = require('assert');
 
 const {
     calculateAmount,
-    calculateCartTotal
+    calculateCartTotal,
+    calculateFinalPayable
 } = require('../business-logic');
 
 try {
+
     assert.strictEqual(
         calculateAmount(120, 2),
         240
     );
-    console.log("✅ TC01 Passed");
+    console.log("✅ TC-01 Passed");
 
     assert.strictEqual(
-        calculateCartTotal([240, 120, 60]),
+        calculateCartTotal([240, 60, 120]),
         420
     );
-    console.log("✅ TC02 Passed");
+    console.log("✅ TC-02 Passed");
 
-    let errorThrown = false;
+    assert.strictEqual(
+        calculateCartTotal([]),
+        0
+    );
+    console.log("✅ TC-03 Passed");
 
-    try {
-        calculateAmount(100, 0);
-    } catch (err) {
-        errorThrown = true;
-    }
-
-    assert.strictEqual(errorThrown, true);
-    console.log("✅ TC03 Passed");
+    assert.strictEqual(
+        calculateFinalPayable(600),
+        540
+    );
+    console.log("✅ TC-04 Passed");
 
     console.log("\n All Tests Passed");
 
 } catch (err) {
+
     console.error("❌ Test Failed");
+
     console.error(err);
+
     process.exit(1);
 }

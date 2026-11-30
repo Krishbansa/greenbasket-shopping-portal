@@ -1,50 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GreenBasket - Cart</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>
-    <h1>Shopping Cart</h1>
+    <header>
+        <h1>Shopping Cart</h1>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="products.html">Products</a>
-        <a href="cart.html">Cart</a>
-    </nav>
-</header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+    </header>
 
-<div class="cart-container">
+    <div class="cart-container">
 
-    <table>
-        <thead>
-            <tr>
-                <th>Product</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Amount</th>
-            </tr>
-        </thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
 
-        <tbody id="cartBody">
-        </tbody>
-    </table>
+            <tbody id="cartBody">
+            </tbody>
+        </table>
 
-    <h2>
-        Total: <span id="total">Rs. 0</span>
-    </h2>
+        <h2>
+            Subtotal:
+            <span id="subtotal">Rs. 0</span>
+        </h2>
 
-    <button onclick="clearCart()">
-        Clear Cart
-    </button>
+        <h2>
+            Discount:
+            <span id="discount">Rs. 0</span>
+        </h2>
 
-</div>
+        <h2>
+            Final Payable:
+            <span id="total">Rs. 0</span>
+        </h2>
 
-<script src="script.js"></script>
+        <button onclick="clearCart()">
+            Clear Cart
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
 
 </body>
+
 </html>

@@ -56,9 +56,7 @@ function loadCart() {
     const cartBody =
         document.getElementById("cartBody");
 
-    if (!cartBody) {
-        return;
-    }
+    if (!cartBody) return;
 
     let cart =
         JSON.parse(localStorage.getItem("cart"))
@@ -69,37 +67,56 @@ function loadCart() {
     if (cart.length === 0) {
 
         cartBody.innerHTML = `
-            <tr>
-                <td colspan="4">
-                    Cart is Empty
-                </td>
-            </tr>
+        <tr>
+            <td colspan="4">Cart is Empty</td>
+        </tr>
         `;
 
-        document.getElementById("total")
-            .innerText = "Rs. 0";
+        document.getElementById("subtotal").innerText =
+            "Rs. 0";
+
+        document.getElementById("discount").innerText =
+            "Rs. 0";
+
+        document.getElementById("total").innerText =
+            "Rs. 0";
 
         return;
     }
 
-    let total = 0;
+    let subtotal = 0;
 
     cart.forEach(item => {
 
-        total += item.amount;
+        subtotal += item.amount;
 
         cartBody.innerHTML += `
-            <tr>
-                <td>${item.name}</td>
-                <td>Rs. ${item.price}</td>
-                <td>${item.quantity}</td>
-                <td>Rs. ${item.amount}</td>
-            </tr>
+        <tr>
+            <td>${item.name}</td>
+            <td>${item.price}</td>
+            <td>${item.quantity}</td>
+            <td>${item.amount}</td>
+        </tr>
         `;
     });
 
+    let discount = 0;
+
+    if (subtotal >= 500) {
+        discount = subtotal * 0.10;
+    }
+
+    let finalPayable =
+        subtotal - discount;
+
+    document.getElementById("subtotal")
+        .innerText = "Rs. " + subtotal;
+
+    document.getElementById("discount")
+        .innerText = "Rs. " + discount;
+
     document.getElementById("total")
-        .innerText = "Rs. " + total;
+        .innerText = "Rs. " + finalPayable;
 }
 
 function clearCart() {
