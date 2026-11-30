@@ -15,7 +15,7 @@ function calculateFinalPayable(subtotal) {
     let discount = 0;
 
     if (subtotal >= 500) {
-        discount = subtotal * 0.20;
+        discount = subtotal * 0.10;
     }
 
     return subtotal - discount;
